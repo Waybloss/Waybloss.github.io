@@ -151,14 +151,15 @@
 
     .emoji-wrapper {
       position: relative;
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 10px;
       background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
       border-radius: 50%;
       display: flex;
       justify-content: center;
       align-items: center;
+      overflow: hidden;
       box-shadow: 0 10px 25px rgba(46, 125, 50, 0.15), inset 0 2px 8px rgba(255, 255, 255, 0.9);
     }
     body.theme-night .emoji-wrapper { background: linear-gradient(145deg, #334155 0%, #1e293b 100%); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
@@ -169,6 +170,7 @@
       border-radius: 50%;
       border: 1.5px dashed rgba(74, 222, 128, 0.6);
       animation: spinSlow 20s linear infinite;
+      pointer-events: none;
     }
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
@@ -178,6 +180,13 @@
       font-size: 46px;
       display: inline-block;
       animation: float 3.2s ease-in-out infinite;
+    }
+    .flower-img-circle {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
     }
     @keyframes float {
       0%, 100% { transform: translateY(0); }
@@ -302,6 +311,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      overflow: hidden;
       box-shadow: 0 10px 24px rgba(46, 125, 50, 0.15), inset 0 2px 8px rgba(255, 255, 255, 0.9);
       border: 2px solid #bbf7d0;
       cursor: pointer;
@@ -313,6 +323,13 @@
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
       animation: sway 3.5s ease-in-out infinite;
     }
+    .plant-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
     @keyframes sway {
       0%, 100% { transform: rotate(-3deg); }
       50% { transform: rotate(3deg); }
@@ -321,15 +338,17 @@
       transform: scale(1.25) !important;
     }
     .stage-badge {
-      font-size: 11px;
+      position: absolute;
+      bottom: 6px;
+      font-size: 10px;
       font-weight: 700;
       color: #15803d;
-      background: #dcfce7;
-      padding: 3px 10px;
+      background: rgba(220, 252, 231, 0.92);
+      padding: 2px 8px;
       border-radius: 10px;
-      margin-top: 4px;
+      z-index: 2;
     }
-    body.theme-night .stage-badge { background: #334155; color: #86efac; }
+    body.theme-night .stage-badge { background: rgba(51, 65, 85, 0.92); color: #86efac; }
 
     .progress-container {
       background: #f0fdf4;
@@ -492,8 +511,18 @@
       color: #b45309;
       font-weight: 700;
     }
+    .dex-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 0 auto 3px;
+      display: block;
+    }
     .dex-emoji {
       font-size: 22px;
+      line-height: 44px;
+      height: 44px;
       display: block;
       margin-bottom: 2px;
     }
@@ -505,6 +534,25 @@
     }
     .dex-item.unlocked .dex-rate, .dex-item.secret-unlocked .dex-rate {
       color: #d97706;
+    }
+
+    .secret-preview {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 46px;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+    }
+    .secret-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .theme-select-box {
@@ -576,7 +624,7 @@
             <div class="day-count" id="day-number">No. 001 / 365</div>
           </div>
 
-          <div class="emoji-wrapper">
+          <div class="emoji-wrapper" id="flower-visual">
             <div class="emoji" id="flower-emoji">🌷</div>
           </div>
 
@@ -617,7 +665,9 @@
           </div>
 
           <div class="pot-stage" id="pot-stage" onclick="openDexModal(event)" title="點擊查看花園圖鑑">
-            <div class="plant-emoji" id="plant-emoji">🌰</div>
+            <div id="plant-visual">
+              <div class="plant-emoji" id="plant-emoji">🌰</div>
+            </div>
             <div class="stage-badge" id="stage-name">階段 1：神秘種子</div>
           </div>
 
@@ -669,7 +719,7 @@
       <div class="modal-text" style="font-size: 12px; margin-bottom: 4px; text-align: left; font-weight: 700; color: #475569;">✍️ 今日花園心情筆記：</div>
       <textarea class="note-input-box" id="garden-note" placeholder="寫下今天的心情或給自己的祝福..." rows="2" oninput="saveGardenNote()"></textarea>
 
-      <div class="dex-section-title">🌸 精選普通款（共 12 款）</div>
+      <div class="dex-section-title">🌸 精選普通款（共 14 款）</div>
       <div class="dex-grid" id="dex-grid-normal"></div>
 
       <div class="dex-section-title">🌟 隱藏款式專區（共 2 款 · 稀有盲盒）</div>
@@ -691,7 +741,7 @@
 
   <div class="modal-overlay" id="secret-modal">
     <div class="modal-card" style="border: 3px solid #f59e0b; background: #fffbeb;">
-      <div style="font-size: 46px; margin-bottom: 4px;" id="secret-emoji-icon">🍀</div>
+      <div class="secret-preview" id="secret-emoji-icon">🍀</div>
       <div class="modal-title" style="color: #b45309;" id="secret-title-text">【恭喜解鎖隱藏款式！】</div>
       <div class="modal-text" id="secret-msg-text" style="color: #78350f; font-size: 13px;">
         太神啦！你竟然在盲盒中抽中了極稀有的隱藏款式！
@@ -707,7 +757,7 @@
       let symbol = '🌷';
       if (theme === 'pink') symbol = '🌸';
       if (theme === 'purple') symbol = '🦋';
-      if (theme === 'sunflower') symbol = '🌺';
+      if (theme === 'sunflower') symbol = '🌻';
       if (theme === 'night') symbol = '✨';
 
       for (let i = 0; i < 15; i++) {
@@ -722,41 +772,47 @@
       }
     }
 
+    // 14 款普通款（已加木棉花、向日葵）
     const normalFlowers = [
-      { id: 0, emoji: "🌷", name: "優雅鬱金香", meaning: "永恆祝福", type: "普通款", rate: "8%" },
-      { id: 1, emoji: "🌹", name: "真愛紅玫瑰", meaning: "熱烈真摯", type: "普通款", rate: "8%" },
-      { id: 2, emoji: "🌼", name: "純真小雛菊", meaning: "心底喜歡", type: "普通款", rate: "8%" },
-      { id: 3, emoji: "🦋", name: "藍蝴蝶", meaning: "幽藍雅致與夢想", type: "普通款", rate: "8%" },
-      { id: 4, emoji: "🌺", name: "雞蛋花", meaning: "熱情活力與清新", type: "普通款", rate: "8%" },
-      { id: 5, emoji: "🏮", name: "吊鐘花", meaning: "迎春接福步步高升", type: "普通款", rate: "7%" },
-      { id: 6, emoji: "🌸", name: "洋紫荊", meaning: "堅韌純潔與繁盛", type: "普通款", rate: "7%" },
-      { id: 7, emoji: "🔔", name: "鈴蘭", meaning: "幸福歸來與純潔", type: "普通款", rate: "7%" },
-      { id: 8, emoji: "💐", name: "百合花", meaning: "百年好合與高雅", type: "普通款", rate: "7%" },
-      { id: 9, emoji: "🤍", name: "梔子花", meaning: "永恆的愛與喜悅", type: "普通款", rate: "7%" },
-      { id: 10, emoji: "🪻", name: "鳶尾", meaning: "好消息與優雅信使", type: "普通款", rate: "7%" },
-      { id: 11, emoji: "🌼", name: "茉莉花", meaning: "清香溫柔與真心", type: "普通款", rate: "6%" }
+      { id: 0, emoji: "🌷", img: "images/tulip.jpg", name: "優雅鬱金香", meaning: "永恆祝福", type: "普通款", rate: "7%" },
+      { id: 1, emoji: "🌹", img: "images/rose.jpg", name: "真愛紅玫瑰", meaning: "熱烈真摯", type: "普通款", rate: "7%" },
+      { id: 2, emoji: "🌼", img: "images/daisy.jpg", name: "純真小雛菊", meaning: "心底喜歡", type: "普通款", rate: "7%" },
+      { id: 3, emoji: "🦋", img: "images/blue-butterfly.jpg", name: "藍蝴蝶", meaning: "幽藍雅致與夢想", type: "普通款", rate: "7%" },
+      { id: 4, emoji: "🌺", img: "images/plumeria.jpg", name: "雞蛋花", meaning: "熱情活力與清新", type: "普通款", rate: "7%" },
+      { id: 5, emoji: "🏮", img: "images/bellflower.jpg", name: "吊鐘花", meaning: "迎春接福步步高升", type: "普通款", rate: "6%" },
+      { id: 6, emoji: "🌸", img: "images/bauhinia.jpg", name: "洋紫荊", meaning: "堅韌純潔與繁盛", type: "普通款", rate: "6%" },
+      { id: 7, emoji: "🔔", img: "images/lily-of-the-valley.jpg", name: "鈴蘭", meaning: "幸福歸來與純潔", type: "普通款", rate: "6%" },
+      { id: 8, emoji: "💐", img: "images/lily.jpg", name: "百合花", meaning: "百年好合與高雅", type: "普通款", rate: "6%" },
+      { id: 9, emoji: "🤍", img: "images/gardenia.jpg", name: "梔子花", meaning: "永恆的愛與喜悅", type: "普通款", rate: "6%" },
+      { id: 10, emoji: "🪻", img: "images/iris.jpg", name: "鳶尾", meaning: "好消息與優雅信使", type: "普通款", rate: "6%" },
+      { id: 11, emoji: "🌼", img: "images/jasmine.jpg", name: "茉莉花", meaning: "清香溫柔與真心", type: "普通款", rate: "6%" },
+      { id: 12, emoji: "🌺", img: "images/kapok.jpg", name: "木棉花", meaning: "英雄氣概與珍惜眼前", type: "普通款", rate: "6%" },
+      { id: 13, emoji: "🌻", img: "images/sunflower.jpg", name: "向日葵", meaning: "陽光自信與奔向光芒", type: "普通款", rate: "6%" }
     ];
 
+    // 2 款隱藏款
     const specialFlowers = [
-      { id: 12, emoji: "🍀", name: "四葉幸運草", meaning: "奇蹟與好運", type: "隱藏款", rate: "7%", secretTitle: "【恭喜解鎖隱藏款：四葉幸運草！】", secretDesc: "傳說中只有極少數人能遇見的四葉草！代表著真愛與無與倫比的好運，願你天天都被幸運女神眷顧！💚" },
-      { id: 13, emoji: "🪵", name: "鐵刀木", meaning: "堅毅沉穩與永恆守護", type: "隱藏款", rate: "3%", secretTitle: "【恭喜解鎖隱藏款：鐵刀木！】", secretDesc: "哇！你抽中了象徵堅毅不拔與沉穩守護的珍貴【鐵刀木】！它代表著鋼鐵般的意志與溫柔的保護傘，為你擋風遮雨、迎向美好未來！🪵🛡️" }
+      { id: 14, emoji: "🍀", img: "images/clover.jpg", name: "四葉幸運草", meaning: "奇蹟與好運", type: "隱藏款", rate: "7%", secretTitle: "【恭喜解鎖隱藏款：四葉幸運草！】", secretDesc: "傳說中只有極少數人能遇見的四葉草！代表著真愛與無與倫比的好運，願你天天都被幸運女神眷顧！💚" },
+      { id: 15, emoji: "🪵", img: "images/cassia-siamea.jpg", name: "鐵刀木", meaning: "堅毅沉穩與永恆守護", type: "隱藏款", rate: "3%", secretTitle: "【恭喜解鎖隱藏款：鐵刀木！】", secretDesc: "哇！你抽中了象徵堅毅不拔與沉穩守護的珍貴【鐵刀木】！它代表著鋼鐵般的意志與溫柔的保護傘，為你擋風遮雨、迎向美好未來！🪵🛡️" }
     ];
 
     const allFlowers = [...normalFlowers, ...specialFlowers];
 
     const flowers = [
-      { emoji: "🌷", name: "優雅鬱金香", meaning: "永恆的祝福與體貼", desc: "希望你今天一切順利，再忙也要記得按時吃飯、好好休息。" },
-      { emoji: "🌹", name: "真愛紅玫瑰", meaning: "熱烈的愛與真心", desc: "願你今天被滿滿的愛意與好運包圍，勇敢做自己喜歡的事。" },
-      { emoji: "🌼", name: "純真小雛菊", meaning: "純真與藏在心底的喜歡", desc: "平凡的日子裡，因為有你的微笑而變得特別溫柔。" },
-      { emoji: "🦋", name: "藍蝴蝶", meaning: "幽藍雅致與夢想成真", desc: "展翅飛向你的夢想吧，今天會有意想不到的靈感與好運！" },
-      { emoji: "🌺", name: "雞蛋花", meaning: "新鮮的熱情與活力", desc: "今天也要充滿元氣地迎接挑戰，好運正悄悄向你靠近。" },
-      { emoji: "🏮", name: "吊鐘花", meaning: "迎春接福與步步高升", desc: "願你的學業、事業與生活都穩穩地節節高升，收穫滿滿的喜悅。" },
-      { emoji: "🌸", name: "洋紫荊", meaning: "堅韌純潔與秀麗繁盛", desc: "保持你那份獨特的真誠與美麗，世界會溫柔地回報你。" },
-      { emoji: "🔔", name: "鈴蘭", meaning: "幸福歸來與純潔", desc: "輕輕搖響幸福的鈴聲，願今天所有溫柔的好消息都向你走來。" },
-      { emoji: "💐", name: "百合花", meaning: "百年好合與高雅", desc: "願你今天氣場自在從容，每一步都走得踏實又漂亮。" },
-      { emoji: "🤍", name: "梔子花", meaning: "永恆的愛與喜悅", desc: "像梔子花一樣清澈明亮，今天也記得留一點快樂給自己。" },
-      { emoji: "🪻", name: "鳶尾", meaning: "好消息與優雅信使", desc: "直覺與靈感都特別敏銳的一天，期待你收到驚喜的回應。" },
-      { emoji: "🌼", name: "茉莉花", meaning: "清香溫柔與真心", desc: "淡淡清香卻令人難忘，你的善意今天會被悄悄記住。" }
+      { emoji: "🌷", img: "images/tulip.jpg", name: "優雅鬱金香", meaning: "永恆的祝福與體貼", desc: "希望你今天一切順利，再忙也要記得按時吃飯、好好休息。" },
+      { emoji: "🌹", img: "images/rose.jpg", name: "真愛紅玫瑰", meaning: "熱烈的愛與真心", desc: "願你今天被滿滿的愛意與好運包圍，勇敢做自己喜歡的事。" },
+      { emoji: "🌼", img: "images/daisy.jpg", name: "純真小雛菊", meaning: "純真與藏在心底的喜歡", desc: "平凡的日子裡，因為有你的微笑而變得特別溫柔。" },
+      { emoji: "🦋", img: "images/blue-butterfly.jpg", name: "藍蝴蝶", meaning: "幽藍雅致與夢想成真", desc: "展翅飛向你的夢想吧，今天會有意想不到的靈感與好運！" },
+      { emoji: "🌺", img: "images/plumeria.jpg", name: "雞蛋花", meaning: "新鮮的熱情與活力", desc: "今天也要充滿元氣地迎接挑戰，好運正悄悄向你靠近。" },
+      { emoji: "🏮", img: "images/bellflower.jpg", name: "吊鐘花", meaning: "迎春接福與步步高升", desc: "願你的學業、事業與生活都穩穩地節節高升，收穫滿滿的喜悅。" },
+      { emoji: "🌸", img: "images/bauhinia.jpg", name: "洋紫荊", meaning: "堅韌純潔與秀麗繁盛", desc: "保持你那份獨特的真誠與美麗，世界會溫柔地回報你。" },
+      { emoji: "🔔", img: "images/lily-of-the-valley.jpg", name: "鈴蘭", meaning: "幸福歸來與純潔", desc: "輕輕搖響幸福的鈴聲，願今天所有溫柔的好消息都向你走來。" },
+      { emoji: "💐", img: "images/lily.jpg", name: "百合花", meaning: "百年好合與高雅", desc: "願你今天氣場自在從容，每一步都走得踏實又漂亮。" },
+      { emoji: "🤍", img: "images/gardenia.jpg", name: "梔子花", meaning: "永恆的愛與喜悅", desc: "像梔子花一樣清澈明亮，今天也記得留一點快樂給自己。" },
+      { emoji: "🪻", img: "images/iris.jpg", name: "鳶尾", meaning: "好消息與優雅信使", desc: "直覺與靈感都特別敏銳的一天，期待你收到驚喜的回應。" },
+      { emoji: "🌼", img: "images/jasmine.jpg", name: "茉莉花", meaning: "清香溫柔與真心", desc: "淡淡清香卻令人難忘，你的善意今天會被悄悄記住。" },
+      { emoji: "🌺", img: "images/kapok.jpg", name: "木棉花", meaning: "英雄氣概與珍惜眼前", desc: "勇敢綻放你最耀眼的一面，今天也記得好好珍惜身邊的人。" },
+      { emoji: "🌻", img: "images/sunflower.jpg", name: "向日葵", meaning: "陽光自信與奔向光芒", desc: "永遠向著光走，今天你一定能找到屬於自己的能量。" }
     ];
 
     const blessings = [
@@ -764,6 +820,23 @@
       "🍀 Waybloss 幸運色：櫻花粉｜保持好心情，今天會有好事發生",
       "🍀 Waybloss 幸運色：天空藍｜放寬心胸，事情會比想像中順利"
     ];
+
+    function renderFlowerImage(container, flower, imgClass = "", emojiClass = "") {
+      if (!flower || !flower.img) {
+        container.innerHTML = `<span class="${emojiClass}">${flower ? flower.emoji : "🌸"}</span>`;
+        return;
+      }
+      const img = document.createElement('img');
+      img.src = flower.img;
+      img.alt = flower.name;
+      img.loading = 'lazy';
+      if (imgClass) img.className = imgClass;
+      img.onerror = () => {
+        container.innerHTML = `<span class="${emojiClass}">${flower.emoji}</span>`;
+      };
+      container.innerHTML = '';
+      container.appendChild(img);
+    }
 
     let userSeed = localStorage.getItem('waybloss_flower_seed');
     if (!userSeed) {
@@ -790,7 +863,7 @@
     const todayFlower = flowers[flowerIndex];
     const todayBlessing = blessings[blessingIndex];
 
-    document.getElementById('flower-emoji').textContent = todayFlower.emoji;
+    renderFlowerImage(document.getElementById('flower-visual'), todayFlower, 'flower-img-circle', 'emoji');
     document.getElementById('flower-name').textContent = todayFlower.name;
     document.getElementById('flower-meaning').textContent = `花語：${todayFlower.meaning}`;
     document.getElementById('flower-message').textContent = todayFlower.desc;
@@ -823,7 +896,7 @@
     function copyFlower(event) {
       event.stopPropagation();
       const shareText = `【Waybloss · ${year}.${month}.${day} 專屬幸運花語】\n${todayFlower.emoji} ${todayFlower.name}（花語：${todayFlower.meaning}）\n「${todayFlower.desc}」\n${todayBlessing}\n🔗 追蹤 IG：https://www.instagram.com/waybloss`;
-      
+
       navigator.clipboard.writeText(shareText).then(() => {
         const btn = document.getElementById('copy-btn');
         btn.innerHTML = '<span>✅ 已複製專屬幸運！</span>';
@@ -838,14 +911,14 @@
     let unlockedDex = JSON.parse(localStorage.getItem('waybloss_unlocked_dex') || '[]');
 
     let myFlowerId = parseInt(localStorage.getItem('waybloss_my_flower_id') || '-1', 10);
-    if (myFlowerId === -1) {
+    if (myFlowerId === -1 || !allFlowers[myFlowerId]) {
       const rand = Math.random();
       if (rand < 0.03) {
-        myFlowerId = 13; // 鐵刀木 (3%)
+        myFlowerId = 15; // 鐵刀木 (3%)
       } else if (rand < 0.10) {
-        myFlowerId = 12; // 四葉幸運草 (7%)
+        myFlowerId = 14; // 四葉幸運草 (7%)
       } else {
-        myFlowerId = (userSeed + 1) % 12; // 普通款 0~11 (90%)
+        myFlowerId = (userSeed + 1) % 14; // 普通款 0~13 (90%)
       }
       localStorage.setItem('waybloss_my_flower_id', myFlowerId);
     }
@@ -855,7 +928,7 @@
 
     function updateGardenUI() {
       document.getElementById('water-days').textContent = waterCount;
-      const plantEmoji = document.getElementById('plant-emoji');
+      const plantVisual = document.getElementById('plant-visual');
       const stageName = document.getElementById('stage-name');
       const nextGoal = document.getElementById('next-goal');
       const progressFill = document.getElementById('progress-fill');
@@ -863,37 +936,37 @@
       const waterBtn = document.getElementById('water-btn');
 
       if (waterCount === 0) {
-        plantEmoji.textContent = "🌰";
+        plantVisual.innerHTML = '<div class="plant-emoji" id="plant-emoji">🌰</div>';
         stageName.textContent = "階段 1：神秘種子";
         nextGoal.textContent = "距離發芽還差 1 天";
         progressFill.style.width = "8%";
       } else if (waterCount <= 2) {
-        plantEmoji.textContent = "🌱";
+        plantVisual.innerHTML = '<div class="plant-emoji" id="plant-emoji">🌱</div>';
         stageName.textContent = "階段 2：破土小嫩芽";
         nextGoal.textContent = `距離長葉還差 ${3 - waterCount} 天`;
         progressFill.style.width = (waterCount * 10 + 10) + "%";
         gardenDesc.textContent = "小種子感受到你的愛心，正努力冒出嫩芽！";
       } else if (waterCount <= 5) {
-        plantEmoji.textContent = "🌿";
+        plantVisual.innerHTML = '<div class="plant-emoji" id="plant-emoji">🌿</div>';
         stageName.textContent = "階段 3：茂盛枝葉";
         nextGoal.textContent = `距離盲盒成熟還差 ${6 - waterCount} 天`;
         progressFill.style.width = (waterCount * 10) + "%";
         gardenDesc.textContent = "葉片越來越茂盛了！持續澆水，準備迎接神祕盲盒開箱。";
       } else if (waterCount <= 9) {
-        plantEmoji.textContent = "🎁";
+        plantVisual.innerHTML = '<div class="plant-emoji" id="plant-emoji">🎁</div>';
         stageName.textContent = "階段 4：盲盒準備中";
         nextGoal.textContent = `距離拆盲盒還差 ${10 - waterCount} 天`;
         progressFill.style.width = (waterCount * 10) + "%";
         gardenDesc.textContent = "花圃中孕育出一個精美的神祕盲盒！再澆幾天水就能拆封了！";
       } else {
         if (!isBoxRevealed) {
-          plantEmoji.textContent = "🎁";
+          plantVisual.innerHTML = '<div class="plant-emoji" id="plant-emoji">🎁</div>';
           stageName.textContent = "🎉 盲盒已成熟！";
           nextGoal.textContent = "點擊盆栽或澆水拆盲盒！";
           progressFill.style.width = "100%";
           gardenDesc.textContent = "你的專屬盲盒已經成熟可以拆封了！點擊下方按鈕或盆栽來拆開它吧！";
         } else {
-          plantEmoji.textContent = myBloom.emoji;
+          renderFlowerImage(plantVisual, myBloom, 'plant-img', 'plant-emoji');
           stageName.textContent = `階段 5：${myBloom.name}`;
           nextGoal.textContent = "🎉 盲盒已開箱完成！";
           progressFill.style.width = "100%";
@@ -924,11 +997,11 @@
       localStorage.setItem('waybloss_water_count', waterCount);
       localStorage.setItem('waybloss_last_water_date', lastWaterDate);
 
-      const plantEmoji = document.getElementById('plant-emoji');
-      plantEmoji.classList.add('plant-pop');
-      setTimeout(() => plantEmoji.classList.remove('plant-pop'), 500);
+      const plantVisual = document.getElementById('plant-visual');
+      plantVisual.classList.add('plant-pop');
+      setTimeout(() => plantVisual.classList.remove('plant-pop'), 500);
 
-      const rect = plantEmoji.getBoundingClientRect();
+      const rect = plantVisual.getBoundingClientRect();
       spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['💧', '💦', '🎁', '✨'], 8);
 
       updateGardenUI();
@@ -954,8 +1027,8 @@
 
       updateGardenUI();
 
-      if (myFlowerId >= 12) {
-        document.getElementById('secret-emoji-icon').textContent = myBloom.emoji + "✨";
+      if (myFlowerId >= 14) {
+        renderFlowerImage(document.getElementById('secret-emoji-icon'), myBloom, '', '');
         document.getElementById('secret-title-text').textContent = myBloom.secretTitle;
         document.getElementById('secret-msg-text').textContent = myBloom.secretDesc;
         setTimeout(() => {
@@ -984,6 +1057,26 @@
       document.getElementById('secret-modal').classList.remove('active');
     }
 
+    function createDexThumb(flower, lockSymbol) {
+      const wrap = document.createElement('div');
+      if (!flower.img) {
+        wrap.className = 'dex-emoji';
+        wrap.textContent = flower.emoji;
+        return wrap;
+      }
+      const img = document.createElement('img');
+      img.src = flower.img;
+      img.alt = flower.name;
+      img.loading = 'lazy';
+      img.className = 'dex-thumb';
+      img.onerror = () => {
+        wrap.className = 'dex-emoji';
+        wrap.textContent = flower.emoji;
+      };
+      wrap.appendChild(img);
+      return wrap;
+    }
+
     function renderDexGrids() {
       const gridNormal = document.getElementById('dex-grid-normal');
       gridNormal.innerHTML = '';
@@ -991,11 +1084,19 @@
         const isUnlocked = unlockedDex.includes(flower.id);
         const item = document.createElement('div');
         item.className = `dex-item ${isUnlocked ? 'unlocked' : ''}`;
-        item.innerHTML = `
-          <span class="dex-emoji">${isUnlocked ? flower.emoji : '🔒'}</span>
-          <span>${isUnlocked ? flower.name : '未解鎖'}</span>
-          <span class="dex-rate">${flower.rate}</span>
-        `;
+
+        const mediaEl = isUnlocked
+          ? createDexThumb(flower, '🔒')
+          : Object.assign(document.createElement('span'), { className: 'dex-emoji', textContent: '🔒' });
+
+        const labelEl = document.createElement('span');
+        labelEl.textContent = isUnlocked ? flower.name : '未解鎖';
+
+        const rateEl = document.createElement('span');
+        rateEl.className = 'dex-rate';
+        rateEl.textContent = flower.rate;
+
+        item.append(mediaEl, labelEl, rateEl);
         gridNormal.appendChild(item);
       });
 
@@ -1005,11 +1106,19 @@
         const isUnlocked = unlockedDex.includes(flower.id);
         const item = document.createElement('div');
         item.className = `dex-item ${isUnlocked ? 'secret-unlocked' : ''}`;
-        item.innerHTML = `
-          <span class="dex-emoji">${isUnlocked ? flower.emoji : '❓'}</span>
-          <span>${isUnlocked ? flower.name : '隱藏款'}</span>
-          <span class="dex-rate">概率 ${flower.rate}</span>
-        `;
+
+        const mediaEl = isUnlocked
+          ? createDexThumb(flower, '❓')
+          : Object.assign(document.createElement('span'), { className: 'dex-emoji', textContent: '❓' });
+
+        const labelEl = document.createElement('span');
+        labelEl.textContent = isUnlocked ? flower.name : '隱藏款';
+
+        const rateEl = document.createElement('span');
+        rateEl.className = 'dex-rate';
+        rateEl.textContent = `概率 ${flower.rate}`;
+
+        item.append(mediaEl, labelEl, rateEl);
         gridSpecial.appendChild(item);
       });
     }
